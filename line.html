@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Listener</title></head>
+<body>
+<h3>PostMessage listener</h3>
+<pre id="log"></pre>
+<script>
+function log(s){ document.getElementById('log').textContent += s + "\n"; }
+window.addEventListener('message', function (event) {
+  log('from: ' + event.origin);
+  log('data: ' + JSON.stringify(event.data));
+  if (event.origin !== 'https://auth.pigment.app') {
+    log('رفض origin غير متوقع');
+    return;
+  }
+  log('استلمت code: ' + (event.data && event.data.code));
+});
+</script>
+</body>
+</html>
+
